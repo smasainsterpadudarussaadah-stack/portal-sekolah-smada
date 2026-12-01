@@ -445,7 +445,14 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
   ] as const;
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-800 flex flex-col">
+    <div className="relative min-h-screen text-slate-800 flex flex-col">
+  <img
+    src="https://banaxebevmxlzpvjbnii.supabase.co/storage/v1/object/public/portal-assets/Gemini_Generated_Image_h212orh212orh212.jpg"
+    alt="Background Portal Sekolah"
+    className="fixed inset-0 h-full w-full object-cover opacity-20 pointer-events-none select-none z-0"
+  />
+  <div className="fixed inset-0 bg-slate-50/75 pointer-events-none z-0" />
+  <div className="relative z-10 flex-1 flex flex-col">
       {/* Navbar */}
       <header className="bg-blue-900 text-white sticky top-0 z-30 shadow">
         <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
