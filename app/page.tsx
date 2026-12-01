@@ -102,6 +102,8 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
   const [studentName, setStudentName] = useState('');
   const [originSchool, setOriginSchool] = useState('');
   const [parentPhone, setParentPhone] = useState('');
+  const [publicPpdbList, setPublicPpdbList] = useState<PpdbItem[]>([]);
+  const [ppdbSearch, setPpdbSearch] = useState('');
 
   // Form Kontak
   const [senderName, setSenderName] = useState('');
@@ -162,6 +164,11 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
         .select('*')
         .order('name', { ascending: true });
       if (staffData) setStaff(staffData);
+const { data: publicPpdbData } = await client
+        .from('ppdb_registrations')
+        .select('id, student_name, origin_school, status, created_at')
+        .order('created_at', { ascending: false });
+      if (publicPpdbData) setPublicPpdbList(publicPpdbData);
 
       if (isLoggedIn) {
         const { data: ppdbData } = await client
@@ -443,6 +450,15 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
     { id: 'ppdb', label: 'PPDB', icon: UserPlus },
     { id: 'contact', label: 'Kontak', icon: PhoneCall },
   ] as const;
+const filteredPpdb = publicPpdbList.filter((item) => {
+    const q = ppdbSearch.trim().toLowerCase();
+    if (!q) return true;
+    return (
+      item.student_name?.toLowerCase().includes(q) ||
+      item.origin_school?.toLowerCase().includes(q) ||
+      item.status?.toLowerCase().includes(q)
+    );
+  });
 
   return (
     <div className="relative min-h-screen text-slate-800 flex flex-col">
@@ -777,6 +793,71 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
                 Kirim Pendaftaran
               </button>
             </form>
+            {/* DAFTAR PENDAFTAR PUBLIK + PENCARIAN */}
+            <div className="pt-4 border-t border-slate-200 space-y-3">
+              <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+                <div>
+                  <h2 className="text-base font-bold text-slate-900">
+                    Data Pendaftar Sementara
+                  </h2>
+                  <p className="text-xs text-slate-500">
+                    Total {filteredPpdb.length} pendaftar tampil
+                  </p>
+                </div>
+                <input
+                  type="text"
+                  value={ppdbSearch}
+                  onChange={(e) => setPpdbSearch(e.target.value)}
+                  placeholder="Cari nama, asal sekolah, atau status..."
+                  className="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
+                />
+              </div>
+
+              <div className="overflow-x-auto rounded-xl border border-slate-200">
+                <table className="w-full text-left border-collapse text-xs sm:text-sm">
+                  <thead className="bg-slate-100 text-slate-700">
+                    <tr>
+                      <th className="py-2.5 px-3 font-semibold">#</th>
+                      <th className="py-2.5 px-3 font-semibold">Nama Pendaftar</th>
+                      <th className="py-2.5 px-3 font-semibold">Asal Sekolah</th>
+                      <th className="py-2.5 px-3 font-semibold">Status</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-slate-200 bg-white">
+                    {filteredPpdb.length === 0 ? (
+                      <tr>
+                        <td colSpan={4} className="py-4 px-3 text-center text-slate-500">
+                          Belum ada data pendaftar yang cocok.
+                        </td>
+                      </tr>
+                    ) : (
+                      filteredPpdb.map((item, idx) => (
+                        <tr key={item.id} className="hover:bg-slate-50">
+                          <td className="py-2.5 px-3 text-slate-500">{idx + 1}</td>
+                          <td className="py-2.5 px-3 font-medium text-slate-900">
+                            {item.student_name}
+                          </td>
+                          <td className="py-2.5 px-3 text-slate-600">
+                            {item.origin_school}
+                          </td>
+                          <td className="py-2.5 px-3">
+                            <span
+                              className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${
+                                item.status?.toLowerCase().includes('diterima')
+                                  ? 'bg-emerald-100 text-emerald-800'
+                                  : 'bg-sky-100 text-sky-800'
+                              }`}
+                            >
+                              {item.status || 'Menunggu Verifikasi'}
+                            </span>
+                          </td>
+                        </tr>
+                      ))
+                    )}
+                  </tbody>
+                </table>
+              </div>
+            </div>
           </div>
         )}
 
@@ -1208,7 +1289,7 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
 
       {/* Footer */}
 <footer className="bg-slate-900 text-slate-300 py-5 px-4 text-center text-xs">
-  © copyright {settings.school_name}
+  © Copyright {settings.school_name}
 </footer>
     </div>
   </div>
