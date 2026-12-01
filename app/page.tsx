@@ -164,12 +164,19 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
         .select('*')
         .order('name', { ascending: true });
       if (staffData) setStaff(staffData);
-const { data: publicPpdbData } = await client
+
+        const { data: publicPpdbData } = await client
         .from('ppdb_registrations')
         .select('id, student_name, origin_school, status, created_at')
         .order('created_at', { ascending: false });
-      if (publicPpdbData) setPublicPpdbList(publicPpdbData);
-
+      if (publicPpdbData) {
+        setPublicPpdbList(
+          publicPpdbData.map((row) => ({
+            ...row,
+            parent_phone: '',
+          }))
+        );
+      }
       if (isLoggedIn) {
         const { data: ppdbData } = await client
           .from('ppdb_registrations')
