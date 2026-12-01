@@ -1211,5 +1211,6 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
   © 2026 {settings.school_name}. Semua hak dilindungi.
 </footer>
     </div>
+  </div>
   );
 }
