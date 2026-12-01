@@ -426,9 +426,29 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
       setOriginSchool('');
       setParentPhone('');
       notify('ok', 'Pendaftaran PPDB berhasil dikirim!');
+      await loadPortalData(supabase, Boolean(userEmail));
     }
   };
+const handleUpdatePpdbStatus = async (id: string | number, nextStatus: string) => {
+  if (!supabase) {
+    notify('err', 'Koneksi Supabase belum aktif.');
+    return;
+  }
 
+  const { error } = await supabase
+    .from('ppdb_registrations')
+    .update({ status: nextStatus })
+    .eq('id', id);
+
+  if (error) {
+    notify('err', 'Gagal mengubah status: ' + error.message);
+    return;
+  }
+
+  notify('ok', `Status diubah menjadi "${nextStatus}".`);
+  await loadPortalData(supabase, Boolean(userEmail));
+};
+  
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) {
@@ -1191,12 +1211,23 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                         </thead>
                         <tbody className="divide-y divide-slate-100">
                           {ppdbList.map((row) => (
-                            <tr key={row.id}>
-                              <td className="py-2.5 pr-4 font-medium">{row.student_name}</td>
-                              <td className="py-2.5 pr-4">{row.origin_school}</td>
-                              <td className="py-2.5 pr-4">{row.parent_phone}</td>
-                              <td className="py-2.5">{row.status}</td>
-                            </tr>
+  <tr key={row.id}>
+    <td className="py-2.5 pr-4 font-medium">{row.student_name}</td>
+    <td className="py-2.5 pr-4">{row.origin_school}</td>
+    <td className="py-2.5 pr-4">{row.parent_phone}</td>
+    <td className="py-2.5">
+      <select
+        value={row.status || 'Menunggu Verifikasi'}
+        onChange={(e) => handleUpdatePpdbStatus(row.id, e.target.value)}
+        className="px-2 py-1 rounded-lg border border-slate-300 text-xs bg-white font-normal"
+      >
+        <option value="Menunggu Verifikasi">Menunggu Verifikasi</option>
+        <option value="Terverifikasi">Terverifikasi</option>
+        <option value="Diterima">Diterima</option>
+        <option value="Cadangan">Cadangan</option>
+      </select>
+    </td>
+  </tr>
                           ))}
                         </tbody>
                       </table>
