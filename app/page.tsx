@@ -497,26 +497,29 @@ const filteredPpdb = publicPpdbList.filter((item) => {
   <div className="fixed inset-0 bg-slate-50/75 pointer-events-none z-0" />
   <div className="relative z-10 flex-1 flex flex-col">
       {/* Navbar */}
-      <header className="bg-blue-900 text-white sticky top-0 z-30 shadow">
-        <div className="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
-          <button
-            onClick={() => setActiveTab('home')}
-            className="flex items-center gap-3 text-left"
-          >
-            <img
-              src="https://banaxebevmxlzpvjbnii.supabase.co/storage/v1/object/public/BARCODE-PPDB/0.png"
-              alt="Logo SMA Sains Terpadu Darussaadah Pace"
-              className="h-10 w-10 object-contain shrink-0"
-            />
-            <div>
-              <p className="font-bold text-sm sm:text-base leading-tight">
-                {settings.school_name}
-              </p>
-              <p className="text-[11px] text-blue-200 hidden sm:block">
-                Portal Informasi & Layanan Digital Sekolah
-              </p>
-            </div>
-          </button>
+      <header className="bg-blue-900 text-white sticky top-0 z-30 shadow-md border-b border-blue-800/70">
+  <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-3">
+    <button
+      type="button"
+      onClick={() => setActiveTab('home')}
+      className="flex items-center gap-3.5 text-left group shrink-0"
+    >
+      <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-white/30 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
+        <img
+          src="https://banaxebevrxlzpvjbnii.supabase.co/storage/v1/object/public/BARCODE-PPDB/0.png"
+          alt="Logo SMA Sains Terpadu Darussaadah Pace"
+          className="h-full w-full object-contain"
+        />
+      </div>
+      <div className="min-w-0">
+        <p className="font-bold text-sm sm:text-base lg:text-lg leading-snug tracking-tight text-white">
+          {settings.school_name}
+        </p>
+        <p className="text-[11px] sm:text-xs text-blue-200 hidden sm:block leading-tight">
+          Portal Informasi &amp; Layanan Digital Sekolah
+        </p>
+      </div>
+    </button>
           
           {/* Desktop Nav */}
           <nav className="hidden md:flex items-center gap-1">
