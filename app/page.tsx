@@ -506,7 +506,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
     >
       <div className="h-12 w-12 sm:h-14 sm:w-14 rounded-xl bg-white/95 p-1.5 shadow-sm ring-1 ring-white/30 flex items-center justify-center shrink-0 transition-transform group-hover:scale-105">
         <img
-          src="https://banaxebevrxlzpvjbnii.supabase.co/storage/v1/object/public/BARCODE-PPDB/0.png"
+          src="https://banaxebevmxlzpvjbnii.supabase.co/storage/v1/object/public/BARCODE-PPDB/0.png"
           alt="Logo SMA Sains Terpadu Darussaadah Pace"
           className="h-full w-full object-contain"
         />
