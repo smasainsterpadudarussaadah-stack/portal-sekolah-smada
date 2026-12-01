@@ -1208,7 +1208,7 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
 
       {/* Footer */}
 <footer className="bg-slate-900 text-slate-300 py-5 px-4 text-center text-xs">
-  © 2026 {settings.school_name}. Semua hak dilindungi.
+  © copyright {settings.school_name}
 </footer>
     </div>
   </div>
