@@ -397,16 +397,17 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
   };
 
   const handleDeleteStaff = async (id: string) => {
-    if (!supabase || !userEmail) return;
-    const { error } = await supabase.from('staff').delete().eq('id', id);
-    if (error) {
-      notify('err', `Gagal menghapus data: ${error.message}`);
-    } else {
-      notify('ok', 'Data guru/staf dihapus.');
-      loadPortalData(supabase, true);
-    }
-  };
-  
+  if (!supabase || !userEmail) return;
+  const { error } = await supabase.from('staff').delete().eq('id', id);
+  if (error) {
+    notify('err', `Gagal menghapus data: ${error.message}`);
+  } else {
+    notify('ok', 'Data guru/staf dihapus.');
+    loadPortalData(supabase, true);
+  }
+};
+
+const normalizeWaIndonesia = (rawPhone: string) => {
   const digits = rawPhone.replace(/\D/g, '');
   if (digits.startsWith('08')) return '62' + digits.slice(1);
   if (digits.startsWith('628')) return digits;
@@ -453,6 +454,29 @@ const handlePpbdSubmit = async (e: React.FormEvent) => {
     );
     return;
   }
+
+  if (!supabase) {
+    notify('err', 'Koneksi Supabase belum aktif.');
+    return;
+  }
+
+  const { error } = await supabase.from('ppdb_registrations').insert({
+    student_name: cleanName,
+    origin_school: cleanSchool,
+    parent_phone: normalizedWa,
+    status: 'Menunggu Verifikasi',
+  });
+
+  if (error) {
+    notify('err', `Gagal mengirim pendaftaran: ${error.message}`);
+  } else {
+    setStudentName('');
+    setOriginSchool('');
+    setParentPhone('');
+    notify('ok', 'Pendaftaran PPDB berhasil dikirim!');
+    await loadPortalData(supabase, Boolean(userEmail));
+  }
+};
 
   if (!supabase) {
     notify('err', 'Koneksi Supabase belum aktif.');
