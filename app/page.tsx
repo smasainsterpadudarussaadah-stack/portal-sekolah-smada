@@ -486,7 +486,7 @@ const handlePpbdSubmit = async (e: React.FormEvent) => {
   const letterCount = cleanName.replace(/[^a-zA-Z]/g, '').length;
 
   if (letterCount <= 5) {
-    notify('err', 'Nama lengkap harus lebih dari 5 huruf.');
+    notify('err', '[V2] Nama lengkap harus lebih dari 5 huruf.');
     return;
   }
 
