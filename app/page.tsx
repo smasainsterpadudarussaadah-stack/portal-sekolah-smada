@@ -540,10 +540,10 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                 <button
                   key={item.id}
                   onClick={() => setActiveTab(item.id)}
-                  className={`px-3 py-1.5 rounded-lg text-sm flex items-center gap-1.5 transition ${
-                    active
-                      ? 'bg-blue-700 text-white font-medium'
-                      : 'text-blue-100 hover:bg-blue-800'
+                  className={`px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
+                  active
+                  ? 'bg-blue-700 text-white font-medium shadow-sm'
+                  : 'text-blue-100 hover:bg-blue-800 hover:text-white'
                   }`}
                 >
                   <Icon className="w-4 h-4" />
@@ -553,11 +553,11 @@ const filteredPpdb = publicPpdbList.filter((item) => {
             })}
             <button
               onClick={() => setActiveTab('admin')}
-              className={`ml-1 px-3 py-1.5 rounded-lg text-sm flex items-center gap-1.5 transition ${
-                activeTab === 'admin'
-                  ? 'bg-amber-400 text-slate-950 font-semibold'
-                  : 'bg-amber-500/90 hover:bg-amber-400 text-slate-950 font-medium'
-              }`}
+              className={`ml-1 px-3.5 py-1.5 rounded-xl text-sm flex items-center gap-1.5 transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer ${
+              activeTab === 'admin'
+              ? 'bg-amber-400 text-slate-950 font-semibold shadow-sm'
+              : 'bg-amber-500/90 hover:bg-amber-400 text-slate-950 font-medium'
+            }`}
             >
               <LogIn className="w-4 h-4" />
               {userEmail ? 'Admin' : 'Login Admin'}
@@ -736,20 +736,19 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                 {posts.map((post) => (
                   <article
                     key={post.id}
-                    className="bg-white p-5 rounded-xl border border-slate-200 space-y-2"
-                  >
+                    className="group bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm space-y-3 transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300">
                     {post.image_url && (
                     <a
                       href={post.image_url}
                       target="_blank"
                       rel="noopener noreferrer"
                       title="Klik untuk melihat gambar ukuran penuh"
-                      className="block overflow-hidden rounded-xl border border-slate-200 bg-slate-50"
+                      className="block overflow-hidden rounded-xl border border-slate-200 bg-slate-50 transition-colors duration-200 group-hover:border-blue-300"
                     >
                       <img
                         src={post.image_url}
                         alt={post.title}
-                        className="w-full h-auto max-h-[420px] object-contain mx-auto"
+                        className="w-full h-auto max-h-[420px] object-contain mx-auto transition-transform duration-500 group-hover:scale-[1.03]"
                       />
                     </a>
                   )}
@@ -777,17 +776,17 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                 {staff.map((person) => (
                   <div
                     key={person.id}
-                    className="bg-white p-5 rounded-xl border border-slate-200"
+                    className="group bg-white p-5 rounded-2xl border border-slate-200/90 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300"
                   >
                   <div className="flex items-center gap-3.5">
                     {person.photo_url ? (
                       <img
                         src={person.photo_url}
                         alt={person.name}
-                        className="w-14 h-14 rounded-full object-cover border border-slate-200 shrink-0"
+                        className="w-14 h-14 rounded-full object-cover border border-slate-200 shrink-0 transition-transform duration-300 group-hover:scale-105 group-hover:border-blue-300"
                       />
                     ) : (
-                      <div className="w-14 h-14 rounded-full bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center text-sm font-bold shrink-0">
+                      <div className="w-14 h-14 rounded-full bg-blue-50 text-blue-700 border border-blue-100 flex items-center justify-center text-sm font-bold shrink-0 transition-all duration-300 group-hover:scale-110 group-hover:bg-blue-600 group-hover:text-white group-hover:border-blue-600">
                         {person.name?.charAt(0)?.toUpperCase() || 'G'}
                       </div>
                     )}
@@ -805,7 +804,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
         )}
 
         {activeTab === 'ppdb' && (
-          <div className="max-w-xl mx-auto bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div className="max-w-xl mx-auto bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm space-y-4 transition-all duration-300 hover:shadow-xl">
             <div>
               <h1 className="text-2xl font-bold text-slate-900">Formulir PPDB Online</h1>
               <p className="text-sm text-slate-600 mt-1">{settings.ppdb_info}</p>
@@ -818,7 +817,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   required
                   value={studentName}
                   onChange={(e) => setStudentName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                   placeholder="Nama lengkap calon peserta didik"
                 />
               </div>
@@ -829,8 +828,8 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   required
                   value={originSchool}
                   onChange={(e) => setOriginSchool(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
-                  placeholder="Contoh: SMP Negeri 1 Pace"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
+                  placeholder="Contoh: SMP Negeri 1 Nganjuk"
                 />
               </div>
               <div>
@@ -840,13 +839,13 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   required
                   value={parentPhone}
                   onChange={(e) => setParentPhone(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                   placeholder="08xxxxxxxxxx"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm"
+                className="w-full py-2.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-700/25 active:scale-[0.99] cursor-pointer"
               >
                 Kirim Pendaftaran
               </button>
@@ -867,7 +866,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   value={ppdbSearch}
                   onChange={(e) => setPpdbSearch(e.target.value)}
                   placeholder="Cari nama, asal sekolah, atau status..."
-                  className="w-full sm:w-64 px-3 py-1.5 rounded-lg border border-slate-300 text-xs"
+                  className="w-full sm:w-64 px-3.5 py-2 rounded-xl border border-slate-300 text-xs outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                 />
               </div>
 
@@ -890,7 +889,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                       </tr>
                     ) : (
                       filteredPpdb.map((item, idx) => (
-                        <tr key={item.id} className="hover:bg-slate-50">
+                        <tr key={item.id} className="transition-colors duration-150 hover:bg-blue-50/70">
                           <td className="py-2.5 px-3 text-slate-500">{idx + 1}</td>
                           <td className="py-2.5 px-3 font-medium text-slate-900">
                             {item.student_name}
@@ -900,8 +899,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                           </td>
                           <td className="py-2.5 px-3">
                             <span
-                              className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium ${
-                                item.status?.toLowerCase().includes('diterima')
+                              className={`inline-block px-2.5 py-0.5 rounded-full text-xs font-medium transition-transform duration-200 hover:scale-105 ${item.status?.toLowerCase().includes('diterima')
                                   ? 'bg-emerald-100 text-emerald-800'
                                   : 'bg-sky-100 text-sky-800'
                               }`}
@@ -920,7 +918,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
         )}
 
         {activeTab === 'contact' && (
-          <div className="max-w-xl mx-auto bg-white p-6 rounded-2xl border border-slate-200 space-y-4">
+          <div className="max-w-xl mx-auto bg-white p-6 sm:p-7 rounded-2xl border border-slate-200/90 shadow-sm space-y-4 transition-all duration-300 hover:shadow-xl">
             <div>
               <h1 className="text-2xl font-bold text-slate-900">Hubungi Kami</h1>
               <p className="text-sm text-slate-600 mt-1">
@@ -935,7 +933,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   required
                   value={senderName}
                   onChange={(e) => setSenderName(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                 />
               </div>
               <div>
@@ -945,7 +943,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   required
                   value={senderContact}
                   onChange={(e) => setSenderContact(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                 />
               </div>
               <div>
@@ -955,12 +953,12 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                   required
                   value={messageText}
                   onChange={(e) => setMessageText(e.target.value)}
-                  className="w-full px-3 py-2 rounded-lg border border-slate-300 text-sm"
+                  className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                 />
               </div>
               <button
                 type="submit"
-                className="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm"
+                className="w-full py-2.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-700/25 active:scale-[0.99] cursor-pointer"
               >
                 Kirim Pesan
               </button>
