@@ -407,28 +407,78 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
     }
   };
 
-  const handlePpdbSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!supabase) {
-      notify('err', 'Koneksi Supabase belum aktif.');
-      return;
-    }
-    const { error } = await supabase.from('ppdb_registrations').insert({
-      student_name: studentName.trim(),
-      origin_school: originSchool.trim(),
-      parent_phone: parentPhone.trim(),
-      status: 'Menunggu Verifikasi',
-    });
-    if (error) {
-      notify('err', `Gagal mengirim pendaftaran PPDB: ${error.message}`);
-    } else {
-      setStudentName('');
-      setOriginSchool('');
-      setParentPhone('');
-      notify('ok', 'Pendaftaran PPDB berhasil dikirim!');
-      await loadPortalData(supabase, Boolean(userEmail));
-    }
-  };
+  const normalizeWaIndonesia = (rawPhone: string) => {
+  const digits = rawPhone.replace(/\D/g, '');
+  if (digits.startsWith('08')) return '62' + digits.slice(1);
+  if (digits.startsWith('628')) return digits;
+  return '';
+};
+
+const isValidSchoolName = (rawSchool: string) => {
+  const cleaned = rawSchool.trim().replace(/\s+/g, ' ');
+  if (cleaned.length < 6) return false;
+
+  const hasLetters = /[a-zA-Z]/.test(cleaned);
+  if (!hasLetters) return false;
+
+  const schoolKeywords = /\b(smp|smpn|smps|mts|sederajat|pesantren|pondok|islamic)\b/i;
+  return schoolKeywords.test(cleaned);
+};
+
+const handlePpbdSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+  console.log('SUBMIT PPDB:', { studentName, originSchool, parentPhone });
+
+  const cleanName = studentName.trim().replace(/\s+/g, ' ');
+  const cleanSchool = originSchool.trim().replace(/\s+/g, ' ');
+  const normalizedWa = normalizeWaIndonesia(parentPhone);
+  const letterCount = cleanName.replace(/[^a-zA-Z]/g, '').length;
+
+  if (letterCount <= 5) {
+    notify('err', 'Nama lengkap harus lebih dari 5 huruf.');
+    return;
+  }
+
+  if (!normalizedWa || normalizedWa.length < 10 || normalizedWa.length > 15) {
+    notify(
+      'err',
+      'Nomor WhatsApp harus nomor Indonesia (contoh: 08xxxxxxxxxx atau 628xxxxxxxxxx).'
+    );
+    return;
+  }
+
+  if (!isValidSchoolName(cleanSchool)) {
+    notify(
+      'err',
+      'Masukkan nama asal sekolah yang valid (minimal 6 karakter dan mencantumkan jenjang seperti SMP atau MTs).'
+    );
+    return;
+  }
+
+  if (!supabase) {
+    notify('err', 'Koneksi Supabase belum aktif.');
+    return;
+  }
+
+  // Sesuaikan nama tabel ('ppdb_registrations' atau 'ppdb_registrants') dengan skema tabel Anda
+  const { error } = await supabase.from('ppdb_registrations').insert({
+    student_name: cleanName,
+    origin_school: cleanSchool,
+    parent_phone: normalizedWa,
+    status: 'Menunggu Verifikasi',
+  });
+
+  if (error) {
+    notify('err', `Gagal mengirim pendaftaran: ${error.message}`);
+  } else {
+    setStudentName('');
+    setOriginSchool('');
+    setParentPhone('');
+    notify('ok', 'Pendaftaran PPDB berhasil dikirim!');
+    await loadPortalData(supabase, Boolean(userEmail));
+  }
+};
+
 const handleUpdatePpdbStatus = async (id: string | number, nextStatus: string) => {
   if (!supabase) {
     notify('err', 'Koneksi Supabase belum aktif.');
@@ -887,7 +937,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
               <h1 className="text-2xl font-bold text-slate-900">Formulir PPDB Online</h1>
               <p className="text-sm text-slate-600 mt-1">{settings.ppdb_info}</p>
             </div>
-            <form onSubmit={handlePpdbSubmit} className="space-y-3">
+            <form onSubmit={handlePpbdSubmit} className="space-y-3">
               <div>
                 <label className="block text-sm font-medium mb-1">Nama Calon Siswa</label>
                 <input
