@@ -459,6 +459,53 @@ const handleUpdatePpdbStatus = async (id: string | number, nextStatus: string) =
   }
 };
 
+  const handlePpbdSubmit = async (e: React.FormEvent) => {
+  e.preventDefault();
+
+  const cleanName = studentName.trim();
+  const cleanSchool = originSchool.trim();
+  const cleanPhone = parentPhone.trim();
+
+  if (!cleanName || !cleanSchool || !cleanPhone) {
+    notify('err', 'Nama calon siswa, asal sekolah, dan No. HP/WA wajib diisi.');
+    return;
+  }
+
+  if (cleanPhone.length < 8) {
+    notify('err', 'Masukkan nomor HP / WhatsApp yang valid.');
+    return;
+  }
+
+  if (!supabase) {
+    notify('err', 'Koneksi Supabase belum aktif.');
+    return;
+  }
+
+  const { error } = await supabase.from('ppdb_registrants').insert({
+    student_name: cleanName,
+    full_name: cleanName,
+    nama_calon_siswa: cleanName,
+    origin_school: cleanSchool,
+    school_origin: cleanSchool,
+    previous_school: cleanSchool,
+    asal_sekolah: cleanSchool,
+    parent_phone: cleanPhone,
+    phone: cleanPhone,
+    whatsapp: cleanPhone,
+    no_hp_ortu: cleanPhone,
+    status: 'Menunggu Verifikasi',
+  });
+
+  if (error) {
+    notify('err', `Gagal mengirim pendaftaran: ${error.message}`);
+  } else {
+    setStudentName('');
+    setOriginSchool('');
+    setParentPhone('');
+    notify('ok', 'Pendaftaran PPDB berhasil dikirim.');
+  }
+};
+
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) {
