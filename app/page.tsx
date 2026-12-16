@@ -479,6 +479,7 @@ const isValidSchoolName = (rawSchool: string) => {
 
 const handlePpbdSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
+  console.log('SUBMIT PPDB:', { studentName, originSchool, parentPhone });
 
   const cleanName = studentName.trim().replace(/\s+/g, ' ');
   const cleanSchool = originSchool.trim().replace(/\s+/g, ' ');
