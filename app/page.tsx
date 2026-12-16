@@ -406,15 +406,13 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
       loadPortalData(supabase, true);
     }
   };
-
-  const normalizeWaIndonesia = (rawPhone: string) => {
+  
   const digits = rawPhone.replace(/\D/g, '');
   if (digits.startsWith('08')) return '62' + digits.slice(1);
   if (digits.startsWith('628')) return digits;
   return '';
 };
 
-const isValidSchoolName = (rawSchool: string) => {
   const cleaned = rawSchool.trim().replace(/\s+/g, ' ');
   if (cleaned.length < 6) return false;
 
@@ -431,7 +429,6 @@ const handlePpbdSubmit = async (e: React.FormEvent) => {
 
   const cleanName = studentName.trim().replace(/\s+/g, ' ');
   const cleanSchool = originSchool.trim().replace(/\s+/g, ' ');
-  const normalizedWa = normalizeWaIndonesia(parentPhone);
   const letterCount = cleanName.replace(/[^a-zA-Z]/g, '').length;
 
   if (letterCount <= 5) {
@@ -447,7 +444,6 @@ const handlePpbdSubmit = async (e: React.FormEvent) => {
     return;
   }
 
-  if (!isValidSchoolName(cleanSchool)) {
     notify(
       'err',
       'Masukkan nama asal sekolah yang valid (minimal 6 karakter dan mencantumkan jenjang seperti SMP atau MTs).'
@@ -509,14 +505,12 @@ const handleUpdatePpdbStatus = async (id: string | number, nextStatus: string) =
   }
 };
 
-  const normalizeWaIndonesia = (rawPhone: string) => {
   const digits = rawPhone.replace(/\D/g, '');
   if (digits.startsWith('08')) return '62' + digits.slice(1);
   if (digits.startsWith('628')) return digits;
   return '';
 };
 
-const isValidSchoolName = (rawSchool: string) => {
   const cleaned = rawSchool.trim().replace(/\s+/g, ' ');
   if (cleaned.length < 6) return false;
 
