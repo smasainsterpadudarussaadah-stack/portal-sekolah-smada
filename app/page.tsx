@@ -413,6 +413,7 @@ const [contactList, setContactList] = useState<ContactMessageItem[]>([]);
   return '';
 };
 
+const isValidSchoolName = (rawSchool: string) => {
   const cleaned = rawSchool.trim().replace(/\s+/g, ' ');
   if (cleaned.length < 6) return false;
 
