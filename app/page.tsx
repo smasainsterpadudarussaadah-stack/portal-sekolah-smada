@@ -491,12 +491,18 @@ const handlePpbdSubmit = async (e: React.FormEvent) => {
   }
 
   if (!normalizedWa || normalizedWa.length < 10 || normalizedWa.length > 15) {
-    notify('err', 'Nomor WhatsApp harus nomor Indonesia (contoh: 08xxxxxxxxxx atau 628xxxxxxxxxx).');
+    notify(
+      'err',
+      'Nomor WhatsApp harus nomor Indonesia (contoh: 08xxxxxxxxxx atau 628xxxxxxxxxx).'
+    );
     return;
   }
 
   if (!isValidSchoolName(cleanSchool)) {
-    notify('err', 'Masukkan nama asal sekolah yang valid (minimal 6 karakter dan mencantumkan jenjang seperti SMP atau MTs).');
+    notify(
+      'err',
+      'Masukkan nama asal sekolah yang valid (minimal 6 karakter dan mencantumkan jenjang seperti SMP atau MTs).'
+    );
     return;
   }
 
