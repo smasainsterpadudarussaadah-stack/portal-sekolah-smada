@@ -448,7 +448,17 @@ const handleUpdatePpdbStatus = async (id: string | number, nextStatus: string) =
   notify('ok', `Status diubah menjadi "${nextStatus}".`);
   await loadPortalData(supabase, Boolean(userEmail));
 };
-  
+
+  const handleCopyText = async (text: string, label: string) => {
+  if (!text) return;
+  try {
+    await navigator.clipboard.writeText(text);
+    notify('ok', `${label} berhasil disalin!`);
+  } catch {
+    notify('err', `Gagal menyalin ${label}.`);
+  }
+};
+
   const handleContactSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!supabase) {
@@ -636,7 +646,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
       )}
 
       {/* Main Content */}
-      <main className="flex-1 max-w-6xl w-full mx-auto px-4 py-8">
+      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8">
         {activeTab === 'home' && (
           <div className="space-y-8">
             <section className="bg-gradient-to-br from-blue-800 to-blue-950 text-white rounded-2xl p-6 sm:p-10 shadow-sm">
@@ -650,15 +660,15 @@ const filteredPpdb = publicPpdbList.filter((item) => {
                 {settings.tagline}
               </p>
               <div className="mt-6 flex flex-wrap gap-3">
-                <button
-                  onClick={() => setActiveTab('ppdb')}
-                  className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition"
-                >
+               <button
+  onClick={() => setActiveTab('ppdb')}
+  className="px-5 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-slate-950 font-semibold text-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-amber-400/25 active:scale-95 cursor-pointer"
+>
                   Daftar PPDB Sekarang
                 </button>
                 <button
                   onClick={() => setActiveTab('posts')}
-                  className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition"
+                  className="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white text-sm font-medium transition-all duration-200 hover:-translate-y-0.5 active:scale-95 cursor-pointer"
                 >
                   Lihat Berita & Pengumuman
                 </button>
@@ -666,16 +676,34 @@ const filteredPpdb = publicPpdbList.filter((item) => {
             </section>
 
             <section className="grid sm:grid-cols-3 gap-4">
-              <div className="bg-white p-5 rounded-xl border border-slate-200">
+              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300">
                 <h2 className="font-semibold text-slate-900">Alamat Sekolah</h2>
                 <p className="text-sm text-slate-600 mt-1">{settings.address}</p>
               </div>
-              <div className="bg-white p-5 rounded-xl border border-slate-200">
+              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300">
                 <h2 className="font-semibold text-slate-900">Kontak Resmi</h2>
-                <p className="text-sm text-slate-600 mt-1">Telp/WA: {settings.phone}</p>
-                <p className="text-sm text-slate-600">Email: {settings.email}</p>
+                <p className="text-sm text-slate-600 mt-1">
+  Telp/WA:{' '}
+  <button
+    type="button"
+    onClick={() => handleCopyText(settings.phone, 'Nomor Telp/WA')}
+    className="font-medium text-blue-700 hover:text-blue-900 underline decoration-dotted underline-offset-4 transition-colors active:scale-95 cursor-pointer"
+  >
+    {settings.phone}
+  </button>
+</p>
+<p className="text-sm text-slate-600 mt-0.5">
+  Email:{' '}
+  <button
+    type="button"
+    onClick={() => handleCopyText(settings.email, 'Email resmi')}
+    className="font-medium text-blue-700 hover:text-blue-900 underline decoration-dotted underline-offset-4 transition-colors active:scale-95 cursor-pointer"
+  >
+    {settings.email}
+  </button>
+</p>
               </div>
-              <div className="bg-white p-5 rounded-xl border border-slate-200">
+              <div className="bg-white p-5 rounded-2xl border border-slate-200 shadow-sm transition-all duration-300 hover:-translate-y-1 hover:shadow-xl hover:border-blue-300">
                 <h2 className="font-semibold text-slate-900">Informasi PPDB</h2>
                 <p className="text-sm text-slate-600 mt-1">{settings.ppdb_info}</p>
                 <div className="mt-4 flex flex-col items-center rounded-lg border border-slate-200 bg-slate-50 p-3 text-center">
@@ -685,7 +713,7 @@ const filteredPpdb = publicPpdbList.filter((item) => {
   <img
     src="https://banaxebevmxlzpvjbnii.supabase.co/storage/v1/object/public/BARCODE-PPDB/SPMB%20SMA%20DARUSSA%20ADAH.png"
     alt="QRIS Pendaftaran SMA Sains Terpadu Darussaadah Pace"
-    className="h-44 w-44 rounded object-contain bg-white p-1"
+    className="h-44 w-44 rounded-lg object-contain bg-white p-1.5 transition-transform duration-300 hover:scale-105 cursor-zoom-in"
   />
   <p className="mt-2 text-[11px] text-slate-600">
     Scan QRIS untuk pendaftaran & pembayaran PPDB
