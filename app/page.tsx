@@ -505,25 +505,65 @@ export default function SchoolPortalPage() {
   };
 
   const handleContactSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!supabase) {
-      notify('err', 'Koneksi Supabase belum aktif.');
-      return;
-    }
-    const { error } = await supabase.from('contact_messages').insert({
-      sender_name: senderName.trim(),
-      contact_info: senderContact.trim(),
-      message: messageText.trim(),
-    });
-    if (error) {
-      notify('err', `Gagal mengirim pesan: ${error.message}`);
-    } else {
-      setSenderName('');
-      setSenderContact('');
-      setMessageText('');
-      notify('ok', 'Pesan Anda telah terkirim ke pihak sekolah.');
-    }
-  };
+  e.preventDefault();
+
+  if (!supabase) {
+    notify('err', 'Koneksi Supabase belum aktif.');
+    return;
+  }
+
+  // Honeypot: jika terisi, anggap bot dan pura-pura sukses
+  if (contactWebsite.trim().length > 0) {
+    setSenderName('');
+    setSenderContact('');
+    setMessageText('');
+    setContactWebsite('');
+    notify('ok', 'Pesan Anda telah terkirim ke pihak sekolah.');
+    return;
+  }
+
+  // Waktu pengisian minimal (2,5 detik)
+  if (Date.now() - contactFormOpenedAt < 2500) {
+    notify('err', 'Pengiriman terlalu cepat. Silakan periksa kembali pesan Anda.');
+    return;
+  }
+
+  const cleanName = senderName.trim();
+  const cleanContact = senderContact.trim();
+  const cleanMessage = messageText.trim();
+
+  if (cleanName.length < 2 || cleanName.length > 100) {
+    notify('err', 'Nama pengirim harus 2–100 karakter.');
+    return;
+  }
+
+  if (cleanContact.length < 4 || cleanContact.length > 150) {
+    notify('err', 'Kontak harus 4–150 karakter.');
+    return;
+  }
+
+  if (cleanMessage.length < 5 || cleanMessage.length > 2000) {
+    notify('err', 'Pesan harus 5–2000 karakter.');
+    return;
+  }
+
+  const { error } = await supabase.from('contact_messages').insert({
+    sender_name: cleanName,
+    contact_info: cleanContact,
+    message: cleanMessage,
+  });
+
+  if (error) {
+    notify('err', `Gagal mengirim pesan: ${error.message}`);
+  } else {
+    setSenderName('');
+    setSenderContact('');
+    setMessageText('');
+    setContactWebsite('');
+    setContactFormOpenedAt(Date.now());
+    notify('ok', 'Pesan Anda telah terkirim ke pihak sekolah.');
+  }
+};
 
   const navItems = [
     { id: 'home', label: 'Beranda', icon: School },
