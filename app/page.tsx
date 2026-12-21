@@ -505,7 +505,7 @@ export default function SchoolPortalPage() {
   };
 
   const [contactWebsite, setContactWebsite] = useState('');
-  const [contactFormOpenedAt, setContactFormOpenedAt] = useState(() => Date.now());
+  const [contactFormOpenedAt, setContactFormOpenedAt] = useState<number>(0);
   const handleContactSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
 
@@ -525,7 +525,7 @@ export default function SchoolPortalPage() {
   }
 
   // Waktu pengisian minimal (2,5 detik)
-  if (Date.now() - contactFormOpenedAt < 2500) {
+  if (contactFormOpenedAt > 0 && Date.now() - contactFormOpenedAt < 2500) {
     notify('err', 'Pengiriman terlalu cepat. Silakan periksa kembali pesan Anda.');
     return;
   }
