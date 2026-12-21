@@ -14,6 +14,7 @@ const cspHeader = [
 ].join("; ");
 
 const nextConfig: NextConfig = {
+  // jika ada config lama seperti images: { ... }, taruh di sini
   async headers() {
     return [
       {
@@ -36,8 +37,5 @@ const nextConfig: NextConfig = {
     ];
   },
 };
-
-export default nextConfig;
-
 
 export default nextConfig;
