@@ -504,6 +504,8 @@ export default function SchoolPortalPage() {
     }
   };
 
+  const [contactWebsite, setContactWebsite] = useState('');
+  const [contactFormOpenedAt, setContactFormOpenedAt] = useState(() => Date.now());
   const handleContactSubmit = async (e: React.FormEvent) => {
   e.preventDefault();
 
@@ -1045,6 +1047,16 @@ export default function SchoolPortalPage() {
                     className="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm outline-none transition-all duration-200 focus:border-blue-600 focus:ring-4 focus:ring-blue-500/15"
                   />
                 </div>
+                <input
+  type="text"
+  name="website"
+  value={contactWebsite}
+  onChange={(e) => setContactWebsite(e.target.value)}
+  tabIndex={-1}
+  autoComplete="off"
+  aria-hidden="true"
+  className="sr-only"
+/>
                 <button
                   type="submit"
                   className="w-full py-2.5 px-5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-semibold text-sm shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:shadow-lg hover:shadow-blue-700/25 active:scale-[0.99] cursor-pointer"
